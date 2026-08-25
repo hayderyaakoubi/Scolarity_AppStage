@@ -1,0 +1,46 @@
+<div class="wrapper ">
+  <!-- sidebar-->
+   <app-sidebar></app-sidebar>
+   <app-sidebar-admin></app-sidebar-admin>
+   <!-- End sidebar-->
+    <div class="main-panel">
+      <!-- Navbar -->
+      <app-navbar></app-navbar>
+      <!-- End Navbar -->
+      <div class="content">
+        <div class="container-fluid">
+            <div id="pdfTable" #pdfTable style="width:90%; margin:auto;padding-top: 5px;">
+              
+                    <p style="text-align: right;">Tunis le , {{dateDemande}}</p>
+                  <p style="text-align: center;">A l’aimable attention de la Direction Générale </p> 
+                  <p style="text-align: left;"><b>Objet :</b> Demande de Stage Obligatoire</p>
+                  <p>Madame, Monsieur, </p>
+                  <p style="padding-left: 10%;">L’Ecole Supérieure Privée d’Ingénierie et de Technologies, ESPRIT SA, est un établissement d’enseignement </p>
+                    <p>supérieur privé ayant pour objet principal, la formation d’ingénieurs dans le domaine des technologies de l’information et de la communication. </p>
+                    <p>Notre objectif consiste à former des ingénieurs opérationnels dès leur sortie d’école ;</p>
+                    <p>C’est dans ce but que nous encourageons nos élèves à mettre en pratique le savoir qu’ils ont acquis au cours de leur cursus universitaire. </p>
+
+                    <p>C’est également dans le but de les amener à s’intégrer dans l’environnement de l’entreprise que nous vous demandons de bien vouloir accepter </p>
+                    <p style="padding-left: 10%;"><b>L’étudiant(e) : {{user.nometudiant}}</b></p>
+                    <p style="padding-left: 10%;"><b>Inscrit(e) en : {{user.classe +' '+user.specialite}} Cycle {{user.cycle}} </b></p>
+
+                    <P>pour effectuer un stage obligatoire, au sein de votre honorable société.</P>
+                    <p>Nous restons à votre entière disposition pour tout renseignement complémentaire.</p>
+                    <p>En vous remerciant pour votre précieux soutien, nous vous prions d’agréer, Madame, Monsieur, l’expression de nos salutations distinguées. </p>
+           
+            
+            
+            </div><!-- Fin div#pdfTable-->
+  
+  <button *ngIf="statusStage==true" class="btn btn-success" (click)="downloadAsPDF()" >  Demander</button>
+            
+     </div>
+    </div>
+  </div>
+</div>
+
+
+<!--<router-outlet></router-outlet>-->
+
+
+  

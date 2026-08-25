@@ -1,0 +1,9 @@
+<p>upload works!</p>
+<form #formUpload="ngForm" enctype="multipart/form-data">
+
+<input type="file" name="file" ngModel (change)="getFile($event)"><br>
+<input type="text" name="fullName" ngModel><br>
+<input type="date" name="dateOfBirth" ngModel>
+<button type="button" (click)="upload(formUpload.value)">Add</button>
+</form>
+<img src="{{img}}">

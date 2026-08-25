@@ -1,0 +1,82 @@
+<div class="wrapper ">
+    <!-- sidebar-->
+     <app-sidebar></app-sidebar>
+     <app-sidebar-admin></app-sidebar-admin>
+     <!-- End sidebar-->
+      <div class="main-panel">
+        <!-- Navbar -->
+        <app-navbar></app-navbar>
+        <!-- End Navbar -->
+        <div class="content" >
+          <div class="container-fluid" >
+             <!--Mainnnnnnnnnnnnnnnnn-->
+             <div class="row" >
+               
+                <div class="col-md-12">
+                    <div class="card">
+                      <div class="card-header card-header-primary">
+                        <h4 class="card-title ">Liste demandes de stage</h4>
+                   
+                      </div>
+                      <div class="card-body">
+                        <div class="table-responsive">
+                          <table class="table">
+                            <thead class=" text-primary">
+                              <th>
+                                Objet
+                              </th>
+                              <th>
+                                Date demande
+                              </th>
+                              <th>
+                                Etudiant
+                              </th>
+                              <th >
+                                Etat
+                              </th>
+                             <th>Accepter/Refuser</th>
+                            </thead>
+                            <tbody *ngFor="let item of demandesStages">
+                              <tr *ngIf="item.etatDemande=='En cours de traitement'">
+                                <td>
+                                  {{item.objet}}
+                                </td>
+                                <td>
+                                    {{item.datedemande}}
+                                </td>
+                                <td>
+                                    {{item.etudiant.nometudiant+' '+item.etudiant.classe+' '+item.etudiant.cycle+' '+item.etudiant.specialite}}
+                                </td>
+                                <td>
+                                  {{item.etatDemande}}
+                              </td>
+                              <td *ngIf="item.etatDemande=='En cours de traitement'">
+                                <button class="btn btn-success" (click)="AccepterdemandeStage(item.id)">Accepter</button>
+                                <button class="btn btn-danger" (click)="supprimerdemandeStage(item.id)">Refuser</button>
+                              </td>
+                             
+                              </tr>
+                             
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                 
+              </div>
+            
+
+             <!-- End Main -->
+           
+              
+       </div>
+      </div>
+    </div>
+  </div>
+  
+  
+  <!--<router-outlet></router-outlet>-->
+  
+  
+    

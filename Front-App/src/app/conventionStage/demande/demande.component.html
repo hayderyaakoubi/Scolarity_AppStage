@@ -1,0 +1,224 @@
+<div class="wrapper ">
+    <!-- sidebar-->
+     <app-sidebar></app-sidebar>
+     <app-sidebar-admin></app-sidebar-admin>
+     <!-- End sidebar-->
+      <div class="main-panel">
+        <!-- Navbar -->
+        <app-navbar></app-navbar>
+        <!-- End Navbar -->
+        <div class="content" >
+          <div class="container-fluid" >
+             <!--Mainnnnnnnnnnnnnnnnn-->
+            <div class="row" *ngIf="!pdfDownload && etat=='Pas de demande Convention'" >
+                <div class="col-md-12">
+                  <div class="card">
+                    <div class="card-header card-header-primary">
+                      <h4 class="card-title">Convention de stage  </h4>
+                     
+                    </div>
+                    <div class="card-body">
+                      <form #FormConventionStage="ngForm" *ngIf="stage.etatDemande=='accepter'" >
+                        <div class="row">
+                          <div class="col-md-5">
+                            
+                            <div class="form-group">
+                                <label class="bmd-label-floating">Nom de Société</label>
+                              <input type="text" class="form-control" name="nomSociete" ngModel required #nomSociete="ngModel" >
+                              <div *ngIf="nomSociete.invalid && nomSociete.touched" style="color: red;">
+                                champs doit etre obligatoire
+
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-3">
+                            
+                            <div class="form-group">
+                              <label class="bmd-label-floating">Adresse</label>
+                              <input type="text" name="adresse" required ngModel class="form-control" #adresse="ngModel">
+                              <div *ngIf="adresse.invalid && adresse.touched" style="color: red;">
+                                champs doit etre obligatoire
+
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-4">
+                              
+                            <div class="form-group">
+                            <label class="bmd-label-floating" >Téléphone</label>
+                              <input type="text" name="telephone" required ngModel class="form-control" #telephone="ngModel">
+                              <div *ngIf="telephone.invalid && telephone.touched" style="color: red;">
+                                champs doit etre obligatoire
+
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="col-md-4">
+                          
+                         <div class="form-group">
+                          <label class="bmd-label-floating" > Représentant  Société </label>
+                           <input type="text" name="representantSociete" required ngModel class="form-control" #representantSociete="ngModel">
+                           <div *ngIf="representantSociete.invalid && representantSociete.touched" style="color: red;">
+                             champs doit etre obligatoire
+
+                           </div>
+                         </div>
+                       </div>
+
+                       
+                       <div class="col-md-4">
+                        
+                     <div class="form-group">
+                    <label class="bmd-label-floating" > Email encadrant </label>
+                       <input type="text" name="mailEncadrant" required ngModel class="form-control" #mailEncadrant="ngModel">
+                       <div *ngIf="mailEncadrant.invalid && mailEncadrant.touched" style="color: red;">
+                         champs doit etre obligatoire
+
+                       </div>
+                     </div>
+                   </div>
+
+                     
+                   <div class="col-md-4">
+                        
+                    <div class="form-group">
+                   <label class="bmd-label" > Date debut Stage </label>
+                      <input type="date" name="debutStage" required ngModel class="form-control" #debutStage="ngModel">
+                      <div *ngIf="debutStage.invalid && debutStage.touched" style="color: red;">
+                        champs doit etre obligatoire
+
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4">
+                        
+                    <div class="form-group">
+                   <label class="bmd-label" > Date Fin Stage </label>
+                      <input type="date" name="finStage" required ngModel class="form-control" #finStage="ngModel">
+                      <div *ngIf="finStage.invalid && finStage.touched" style="color: red;">
+                        champs doit etre obligatoire
+
+                      </div>
+                    </div>
+                  </div>
+                  
+
+                        </div>
+                       
+                       
+                       
+                        <button type="submit" [disabled]="FormConventionStage.invalid" (click)="Ajout(FormConventionStage.value)" class="btn btn-primary pull-right">Valider</button>
+                        <div class="clearfix"></div>
+                      </form>
+                      <p *ngIf="stage.etatDemande=='En cours de traitement'">Votre Demande est en cours de traitement</p>
+                    </div>
+                  </div>
+                </div>
+               
+              </div>
+            
+
+             <!-- End Main -->
+             <!-- PDF  -->
+             <div class="row" *ngIf="pdfDownload">
+           
+              <div id="pdfTable" #pdfTable style="width:90%; margin:auto;padding-top: 5px;" >
+              
+                <p style="text-align: right;">Tunis le , {{dates}}</p>
+              <h2 style="text-align: center;">CONVENTION </h2> 
+            
+            
+                <p> <b>Entre :</b> </p>
+                <p style="width:100%;margin:auto">1.	l’ECOLE SUPERIEURE PRIVEE D'INGENIERIE ET DE TECHNOLOGIES ESPRIT, 
+                  représentée par son Directeur Fondateur Pr. Tahar Benlakhdar, 
+                  ci-après dénommée ESPRIT, 
+                  </p>
+                <p style="font-weight: bold;">
+                  1.	La Société : <b>{{stage.nomSociete}}</b><br>
+                    Adresse : <b>{{stage.adresse}}</b> <br>
+                    Téléphone : <b>{{stage.telephone}}</b><br>
+                    Représenté(e) par : <b>{{stage.representantSociete}}</b><br>		
+                    Adresse électronique : <b>{{stage.mailEncadrant}}</b><br>
+	             Ci-après dénommé(e) l’entreprise,  
+                </p>
+                <b >1.	L’étudiant(e) : {{user.nometudiant}}</b><br>
+                <b>2.	Inscrit(e) à ESPRIT en {{user.classe}} année Informatique </b><br>
+                 <b> En vue d’obtenir le Diplôme National d’Ingénieur en Informatique </b><br>
+                  <span>Ci-après dénommé l’élève, 	</span>
+                  
+                <p style="width:95%;margin:0 auto 50px auto;font-weight: bold;">Il a été arrêté et convenu ce qui suit :  </p>
+
+                <p>ARTICLE 1(objet de la convention) : La présente convention règle les rapports entre ESPRIT, l’entreprise et l’élève pour ce qui concerne le stage que l’élève est appelé à effectuer au sein de l’entreprise. </p>
+               <p>ARTICLE 2 (objet du stage) - Le stage a pour objet essentiel la mise en pratique de l'enseignement dispensé à ESPRIT. Il s'effectue sous la direction d'un encadrant technique de l'entreprise.
+
+               </p>
+               <p>ARTICLE 3 (programme) - Le programme du stage, annexé à la présente convention est proposé par l’entreprise et validé par ESPRIT, en fonction du programme général des études et de la spécialisation de l’élève. </p>
+               <p>ARTICLE 4 (statut de l’élève) - Pendant la durée de son séjour en entreprise, l’élève conserve son statut d'élève. Toutefois Il doit se conformer au  règlement intérieur de l’entreprise.et à ses règles d’usage. </p>
+               <p>ARTICLE 5 (résiliation) 
+                5.1 Rupture à l'initiative du stagiaire
+                </p>
+                <p>Le stagiaire peut rompre la convention de stage après avoir obtenu l'accord express et non équivoque du maître de stage et informé la direction des stages d'Esprit</p>
+                <p>5.2 Suspension ou rupture pour raisons médicales</p>
+                <p>Le stage peut être suspendu ou interrompu pour raisons médicales. Dans ce cas, un avenant comportant les aménagements requis ou la rupture de la convention de stage sera conclu.</p>
+                <p>5.3 Rupture pour manquement à la discipline</p>
+                <p>En cas de manquement à la discipline de l'entreprise par le stagiaire, le chef d'entreprise se réserve le droit de mettre fin au stage après en avoir informé le responsable de l'établissement d'enseignement.</p>
+                <p>ARTICLE 6 (protection sociale) – L’élève conserve sa protection sociale dans le cadre du contrat d’assurance souscrit par ESPRIT au profit de ses élèves. Par ailleurs, il est aussi bénéficiaire de la législation sur les accidents du travail, tant pour l'accident dans l'entreprise que pendant  le trajet aller et retour, en Tunisie ou à l'étranger.  <br>
+                  En cas d'accident dans l'entreprise ou au cours du trajet, l'entreprise en  informera immédiatement le Service de Scolarité d’ESPRIT.
+                  L'entreprise et l’élève doivent être assurés en matière de responsabilité civile, selon les dispositions réglementaires en vigueur.
+                  
+                </p>
+                <p>ARTICLE 7 (rapport de stage) - A la fin du stage, l’élève déposera à ESPRIT un  rapport de stage visé par l’entreprise. Un exemplaire de ce rapport devra être communiqué à l’entreprise dans le respect des droits d'auteur de l'élève. 
+                  A la fin du stage, l’entreprise délivrera une attestation à l’élève précisant la nature du stage et sa durée.
+                  </p>
+                  <p>ARTICLE 8 (confidentialité) – L’élève sera tenu, aussi bien pendant la durée du stage qu'après celui-ci, à observer le secret professionnel à l'égard des tiers pour tout ce qui concerne son activité pendant son stage et d'une façon plus générale pour tout ce dont il aurait eu connaissance directement ou indirectement à l'occasion de celui-ci, le contenu des documents qu'il aurait rédigés lui-même, y compris le rapport du stage, ou qui pourrait lui être remis par l'entreprise restant bien entendu la propriété 0de celle-ci.</p>
+                  <p>ARTICLE 9  (consentement) - La présente convention est préalablement portée à la connaissance de l’élève ou de son représentant légal, s'il est mineur, pour consentement express relatif aux clauses ci-dessus énoncées.</p>
+                  <p>ARTICLE 10  (Organisation du stage) –  Le stage se déroulera selon l’organisation suivante :
+                    DATES DU STAGE :   du   {{stage.debutStage}} au  {{stage.finStage}}
+                    ADRESSE DU  STAGE : Le stage se déroulera dans les locaux de l’entreprise
+                    Département : ……………………………………………………………… Service : ……..……………………………………………
+                    Encadrant technique dans l'entreprise: ................................................................................................................................................................
+                    </p>
+
+                    <table class="table table-bordered" height="100">
+                      <tr>
+                        <td width="30%">
+                          A ......................... le ..................................<br>
+                      Le Directeur de l’Entreprise(ou organisme) ou représentant et cachet
+
+                        </td>
+                        <td width="30%">
+                          A Tunis, le {{dates}}<br>
+Le Directeur d'ESPRIT<br>
+P/Pr. Tahar BENLAKHDAR
+
+                        </td>
+                        <td width="30%">
+
+                          A ........................... le ................................<br>
+                                             L’étudiant(e)
+
+                        </td>
+                      </tr>
+
+                    </table>
+             
+              </div>
+              <!-- Fin div#pdfTable-->
+             <button class="btn btn-success" (click)="downloadAsPDF()" >  Télécharger</button>
+             <!-- End PDF-->
+             </div>
+             <!-- Fin div#pdfTable-->
+             <!-- End PDF-->
+              
+       </div>
+      </div>
+    </div>
+  </div>
+  
+  
+
+  
+  
+    

@@ -1,0 +1,109 @@
+<div class="wrapper ">
+    <!-- sidebar-->
+     <app-sidebar></app-sidebar>
+     <app-sidebar-admin></app-sidebar-admin>
+     <!-- End sidebar-->
+      <div class="main-panel">
+        <!-- Navbar -->
+        <app-navbar></app-navbar>
+        <!-- End Navbar -->
+        <div class="content" >
+          <div class="container-fluid" >
+             <!--Mainnnnnnnnnnnnnnnnn-->
+             <div class="row" *ngIf="!isshowDownload">
+               
+                <div class="col-md-12">
+                    <div class="card">
+                      <div class="card-header card-header-primary">
+                        <h4 class="card-title ">Liste demandes d'une lettre d'affectation'</h4>
+                   
+                      </div>
+                      <div class="card-body">
+                        <div class="table-responsive">
+                          <table class="table">
+                            <thead class=" text-primary">
+                              <th>
+                                Societe
+                              </th>
+                              <th>
+                                Date debut
+                              </th>
+                              <th>
+                                Date Fin
+                              </th>
+                              <th>
+                                Date demande
+                              </th>
+                              <th>
+                                Etudiant
+                              </th>
+                             <th></th>
+                            </thead>
+                            <tbody>
+                              <tr *ngFor="let item of lettres">
+                                <td>
+                                  {{item.nomSociete}}
+                                </td>
+                                <td>
+                                    {{item.datedebut}}
+                                </td>
+                                <td>
+                                    {{item.dateFin}}
+                                </td>
+                                <td>
+                                    {{item.datedemande}}
+                                </td>
+                                <td>
+                                    {{item.etudiant.nometudiant}}
+                                </td>
+                                <td class="td-actions text-right">
+                                    <button type="button" rel="tooltip"  (click)="shoDownload(item.id)" class="btn btn-primary btn-link btn-sm">
+                                      <i class="material-icons">edit</i>
+                                    </button>
+                                    <button type="button" rel="tooltip" title="Remove" class="btn btn-danger btn-link btn-sm">
+                                      <i class="material-icons">close</i>
+                                    </button>
+                                  </td>
+                              </tr>
+                             
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                 
+              </div>
+            
+            <!-- Detail lettre-->
+             <div class="row" *ngIf="isshowDownload">
+              <div id="pdfTable" #pdfTable style="width:90%; margin:auto;padding-top: 5px;" >
+              
+                          <p style="text-align: right;">Tunis le , {{lettre.datedemande}}</p>
+                        <h2 style="text-align: center;">Lettre d’affectation </h2> 
+                      
+                      
+                          <p>Suite à l’accord de la Société : <b>{{lettre.nomSociete}}</b> </p>
+                          <p style="width:40%;margin:auto">L’étudiant(e): <b>{{lettre.etudiant.nometudiant}}</b></p>
+                          <p style="width:40%;margin:0 auto 50px auto">Inscrit(e) en : <b>{{lettre.etudiant.classe}} Année Cycle : {{lettre.etudiant.cycle}} </b> </p>
+
+                          <p>est affectée à «<b>{{lettre.nomSociete}}</b>» pour effectuer un stage obligatoire, et ce du {{lettre.datedebut}} au {{lettre.dateFin}}. </p>
+                        
+
+                          <P>Par ailleurs, il/elle est assuré(e)auprès de la GAT Assurances par le contrat N°201209100016.</P>
+              </div><!-- Fin div#pdfTable-->
+              <button class="btn btn-success" (click)="downloadAsPDF(lettre.id)" >  Télécharger</button>
+            <!-- Fin Détail Lettre-->
+             <!-- End Main -->
+           
+              
+       </div>
+      </div>
+    </div>
+  </div>
+  
+  
+  <!--<router-outlet></router-outlet>-->
+  
+  
+    

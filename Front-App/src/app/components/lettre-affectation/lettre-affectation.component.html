@@ -1,0 +1,105 @@
+<div class="wrapper ">
+    <!-- sidebar-->
+     <app-sidebar></app-sidebar>
+     <app-sidebar-admin></app-sidebar-admin>
+     <!-- End sidebar-->
+      <div class="main-panel">
+        <!-- Navbar -->
+        <app-navbar></app-navbar>
+        <!-- End Navbar -->
+        <div class="content" >
+          <div class="container-fluid" >
+             <!--Mainnnnnnnnnnnnnnnnn-->
+            <div class="row" *ngIf="!pdfDownload">
+                <div class="col-md-12">
+                  <div class="card">
+                    <div class="card-header card-header-primary">
+                      <h4 class="card-title">Lettre Affectation </h4>
+                     
+                    </div>
+                    <div class="card-body">
+                      <form #FormLettreAffectation="ngForm" >
+                        <div class="row">
+                          <div class="col-md-5">
+                            <label class="bmd-label-floating">Nom de Société</label>
+                            <div class="form-group">
+                              
+                              <input type="text" class="form-control" required name="nomSociete" ngModel placeholder="Nom de Société"  #nomSociete="ngModel" >
+                              <div *ngIf="nomSociete.invalid && nomSociete.touched" style="color: red;">
+                                champs doit etre obligatoire
+
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-3">
+                              <label class="bmd-label">Date debut</label>
+                            <div class="form-group">
+                            
+                              <input type="date" name="datedebut" ngModel required class="form-control"   #datedebut="ngModel" >
+                              <div *ngIf="datedebut.invalid && datedebut.touched" style="color: red;">
+                                champs doit etre obligatoire
+
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-4">
+                               <label class="bmd-label" >Date Fin Stage</label>
+                            <div class="form-group">
+                           
+                              <input type="date" name="dateFin" ngModel required class="form-control"    #dateFin="ngModel" >
+                              <div *ngIf="dateFin.invalid && dateFin.touched" style="color: red;">
+                                champs doit etre obligatoire
+
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                       
+                       
+                       
+                        <button *ngIf="lettres==null"   [disabled]="FormLettreAffectation.invalid"  type="submit" (click)="AddLettre(FormLettreAffectation.value)" class="btn btn-primary pull-right">Valider</button>
+                        <div class="clearfix"></div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+               
+              </div>
+            
+
+             <!-- End Main -->
+             <!-- PDF  -->
+             <div class="row" *ngIf="pdfDownload">
+           
+              <div id="pdfTable" #pdfTable style="width:90%; margin:auto;padding-top: 5px;" >
+              
+                <p style="text-align: right;">Tunis le , {{lettre.datedemande}}</p>
+              <h2 style="text-align: center;">Lettre d’affectation </h2> 
+            
+            
+                <p>Suite à l’accord de la Société : <b>{{lettre.nomSociete}}</b> </p>
+                <p style="width:40%;margin:auto">L’étudiant(e): <b>{{user.nometudiant}}</b></p>
+                <p style="width:40%;margin:0 auto 50px auto">Inscrit(e) en : <b>{{lettre.etudiant.classe}} Année Cycle : {{user.cycle}} </b> </p>
+
+                <p>est affectée à «<b>{{lettre.nomSociete}}</b>» pour effectuer un stage obligatoire, et ce du {{lettre.datedebut}} au {{lettre.dateFin}}. </p>
+              
+
+                <P>Par ailleurs, il/elle est assuré(e)auprès de la GAT Assurances par le contrat N°201209100016.</P>
+              </div>
+              <!-- Fin div#pdfTable-->
+             <button class="btn btn-success" (click)="downloadAsPDF()" >  Télécharger</button>
+             <!-- End PDF-->
+             </div>
+             <!-- Fin div#pdfTable-->
+             <!-- End PDF-->
+              
+       </div>
+      </div>
+    </div>
+  </div>
+  
+  
+  <!--<router-outlet></router-outlet>-->
+  
+  
+    

@@ -1,0 +1,48 @@
+<!-- Content -->
+      <div class="content" style="position:relative;top:0">
+	 
+        <div class="container-fluid"  >
+          <div class="row" >
+            <div class="col-md-8"style="width:60%;margin:auto;">
+              <div style="text-align: center;">
+			       <img src="../assets/images/logo-1.svg" style="width:80%;"/>
+            </div>
+              <div class="card"style="width:60%;margin:auto">
+                
+                <div class="card-header card-header-primary">
+                  <h4 class="card-title">Se connecter</h4>
+                </div>
+                <div class="card-body" >
+                  <div class="alert alert-danger" role="alert" *ngIf="msg!=''">
+                    {{msg}}
+                  </div>
+                  <form #FormUser="ngForm">
+                   
+                    <div class="row">
+                      <div class="col-md-12">
+                        <div class="form-group">
+                          <label class="bmd-label-floating">Pseudo</label>
+                          <input type="text" name="email" ngModel class="form-control">
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-md-12">
+                        <div class="form-group">
+                          <label class="bmd-label-floating">Mot de passe</label>
+                          <input type="password" name="password" ngModel  class="form-control">
+                        </div>
+                      </div>
+                    </div>
+                   
+                    <button type="submit" (click)="login(FormUser.value)" class="btn btn-primary pull-right">Login</button>
+                    <div class="clearfix"></div>
+                  </form>
+                </div>
+              </div>
+            </div>
+           </div>
+        </div>
+      </div>
+  
+	<!-- End Content -->

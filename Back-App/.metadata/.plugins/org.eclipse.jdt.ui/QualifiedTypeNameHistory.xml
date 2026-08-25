@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<qualifiedTypeNameHistroy>
+    <fullyQualifiedTypeName name="scolarite.Repositories.AdminRepositorie"/>
+    <fullyQualifiedTypeName name="scolarite.Repositories.EtudiantRepositorie"/>
+    <fullyQualifiedTypeName name="scolarite.Repositories.AffectationStageRepositorie"/>
+    <fullyQualifiedTypeName name="scolarite.Repositories.ConventionStageRepositorie"/>
+    <fullyQualifiedTypeName name="scolarite.Repositories.DemandeStageRepositorie"/>
+    <fullyQualifiedTypeName name="scolarite.Repositories.LettreAffectationRepositorie"/>
+    <fullyQualifiedTypeName name="scolarite.Models.Admin"/>
+    <fullyQualifiedTypeName name="scolarite.Services.AdminService"/>
+    <fullyQualifiedTypeName name="scolarite.Models.AffectationStage"/>
+    <fullyQualifiedTypeName name="scolarite.Services.AffectationStageService"/>
+    <fullyQualifiedTypeName name="scolarite.Models.ConventionStage"/>
+    <fullyQualifiedTypeName name="scolarite.Services.ConventionStageService"/>
+    <fullyQualifiedTypeName name="scolarite.Services.DemandeStageService"/>
+    <fullyQualifiedTypeName name="scolarite.Models.DemandeStage"/>
+    <fullyQualifiedTypeName name="scolarite.Models.LettreAffectation"/>
+    <fullyQualifiedTypeName name="scolarite.Services.LettreAffectationStageService"/>
+    <fullyQualifiedTypeName name="java.util.List"/>
+    <fullyQualifiedTypeName name="com.ulisesbocchio.jasyptspringboot.annotation.EnableEncryptableProperties"/>
+    <fullyQualifiedTypeName name="scolarite.Models.Etudiants"/>
+    <fullyQualifiedTypeName name="org.springframework.context.annotation.Configuration"/>
+    <fullyQualifiedTypeName name="org.springframework.web.servlet.config.annotation.WebMvcConfigurer"/>
+    <fullyQualifiedTypeName name="org.springframework.web.bind.annotation.RequestBody"/>
+    <fullyQualifiedTypeName name="org.springframework.beans.factory.annotation.Autowired"/>
+    <fullyQualifiedTypeName name="org.springframework.context.ApplicationContext"/>
+</qualifiedTypeNameHistroy>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Delete resource &apos;scolarite/src/main/java/scolarite.zip&apos;" deleteContents="false" description="Delete resource &apos;scolarite/src/main/java/scolarite.zip&apos;" element1="/scolarite/src/main/java/scolarite.zip" flags="7" id="org.eclipse.ltk.core.refactoring.delete.resources" resources="1" stamp="1685914825316"/>
+</session>

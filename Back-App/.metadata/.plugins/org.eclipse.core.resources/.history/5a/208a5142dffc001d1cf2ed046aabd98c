@@ -1,0 +1,39 @@
+package scolarite.Controllers;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import scolarite.Models.DemandeStage;
+import scolarite.Services.DemandeStageService;
+
+@RestController
+@CrossOrigin("*")
+@RequestMapping("/Demande/Stage")
+public class DemandeStageController {
+
+	@Autowired
+	DemandeStageService demandestageservice;
+	
+	// Add Etudiant
+	@PostMapping("/Ajout")
+	public DemandeStage Ajout(@RequestBody DemandeStage demande) {
+		return demandestageservice.Ajout(demande);
+	}
+	
+	// Get ETudiants
+	@GetMapping("/Afficher")
+	public List<DemandeStage> ListEtudiants(){
+		
+		return demandestageservice.Afficher();
+		
+	}
+	
+	
+}
